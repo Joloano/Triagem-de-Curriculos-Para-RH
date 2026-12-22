@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:17
+    container_name: triagem-db
+    environment:
+      POSTGRES_DB: triagem
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_SENHA:-postgres}
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - triagem-dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d triagem"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  triagem-dados:
