@@ -16,5 +16,19 @@ services:
       timeout: 3s
       retries: 10
 
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/triagem
+      DB_SENHA: ${DB_SENHA:-postgres}
+      TRIAGEM_USUARIO: ${TRIAGEM_USUARIO:-rh}
+      TRIAGEM_SENHA: ${TRIAGEM_SENHA:-}
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-}
+    ports:
+      - "127.0.0.1:8080:8080"
+
 volumes:
   triagem-dados:
