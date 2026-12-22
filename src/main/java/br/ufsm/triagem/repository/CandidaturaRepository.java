@@ -12,6 +12,7 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface CandidaturaRepository
@@ -32,6 +33,13 @@ public interface CandidaturaRepository
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select c from Candidatura c where c.id = :id")
     Optional<Candidatura> buscarParaAlterar(Long id);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select c from Candidatura c where c.vaga.id = :vagaId and c.etapa = :etapa order by c.id")
+    List<Candidatura> buscarParaTriar(Long vagaId, EtapaCandidatura etapa);
+
+    @EntityGraph(attributePaths = {"candidato", "vaga"})
+    List<Candidatura> findByVagaIdAndPontuacaoNotNullOrderByPontuacaoDescDataInscricaoAscIdAsc(Long vagaId);
 
     static Specification<Candidatura> comFiltros(Long vagaId, Long candidatoId, EtapaCandidatura etapa) {
         Specification<Candidatura> daVaga = vagaId == null ? null
