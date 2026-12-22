@@ -39,3 +39,29 @@ jobs:
           cache: maven
       - name: Compilar e testar
         run: ./mvnw -B -ntp verify
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TRIAGEM_USUARIO: rh
+      TRIAGEM_SENHA: senha-do-ci
+    steps:
+      - uses: actions/checkout@v7
+      - name: Construir e subir com o Docker Compose
+        run: docker compose up -d --build
+      - name: Testar o fluxo completo pela API
+        run: ./scripts/teste-fluxo.sh http://localhost:8080
+      - name: Testar os dados de exemplo do perfil demo
+        run: |
+          SPRING_PROFILES_ACTIVE=demo docker compose up -d
+          for i in $(seq 60); do
+            if curl -s -u "$TRIAGEM_USUARIO:$TRIAGEM_SENHA" http://localhost:8080/api/vagas | grep -q DEMO-01; then
+              echo "Dados de exemplo carregados"; exit 0
+            fi
+            sleep 1
+          done
+          echo "Os dados de exemplo não apareceram"; exit 1
+      - name: Mostrar logs em caso de falha
+        if: failure()
+        run: docker compose logs
