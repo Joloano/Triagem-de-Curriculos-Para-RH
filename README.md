@@ -28,6 +28,8 @@ docker compose up --build
 
 Abra <http://localhost:8080/swagger-ui.html>, clique em **Authorize** e entre com o usuário `rh` e a senha que você definiu.
 
+> Se você já tinha um container do projeto usando a porta 5435, pare-o antes com `docker stop triagem-db`.
+
 ### Desenvolvimento, com Java 17
 
 Suba só o banco e rode a aplicação pelo Maven:
@@ -119,7 +121,7 @@ O banco é criado pelas migrations em `src/main/resources/db/migration`. O diagr
 
 ## Testes
 
-Os testes usam um PostgreSQL de verdade e desfazem o que gravam:
+Os testes usam um PostgreSQL de verdade, em um schema separado (`testes`), sem tocar nos dados da aplicação:
 
 ```bash
 docker compose up -d db
