@@ -11,21 +11,9 @@
 	<groupId>br.ufsm</groupId>
 	<artifactId>triagem</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
-	<url/>
-	<licenses>
-		<license/>
-	</licenses>
-	<developers>
-		<developer/>
-	</developers>
-	<scm>
-		<connection/>
-		<developerConnection/>
-		<tag/>
-		<url/>
-	</scm>
+	<name>Triagem de Currículos</name>
+	<description>API REST para cadastro de vagas e candidatos e triagem de currículos para o RH</description>
+	<url>https://github.com/Joloano/Triagem-de-Curriculos-Para-RH</url>
 	<properties>
 		<java.version>17</java.version>
         <lombok.version>1.18.46</lombok.version>
